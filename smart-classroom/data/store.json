@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "id": "s001", "title": "Advanced Laptop", "price": 1200.00, "image_url": "assets/images/laptop.jpg" },
+    { "id": "s002", "title": "Noise-Cancelling Headphones", "price": 250.00, "image_url": "assets/images/headphones.jpg" },
+    { "id": "s003", "title": "Programming Textbook", "price": 75.50, "image_url": "assets/images/book.jpg" }
+  ]
+}

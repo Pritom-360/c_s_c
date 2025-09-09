@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Smart Classroom</title>
+     <!-- Fonts, Icons, and Main CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>Job Portal</h2>
+        </div>
+        
+        <!-- START: New & Improved Search Section -->
+        <div class="search-section">
+            <div class="search-section-content">
+                <h3>Find Your Next Opportunity</h3>
+                <p>Search for internships and full-time positions from our network of partner companies.</p>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="job-search" placeholder="Search by title, company, or keyword...">
+                </div>
+            </div>
+        </div>
+        <!-- END: New & Improved Search Section -->
+        
+        <div id="jobs-container" class="grid-3">
+            <p class="loading-text">Loading job opportunities...</p>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="js/main.js" defer></script>
+    <script src="js/jobs.js" defer></script>
+</body>
+</html>

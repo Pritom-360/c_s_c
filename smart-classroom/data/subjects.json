@@ -1,0 +1,114 @@
+{
+  "subjects": [
+    {
+      "name": "Science",
+      "courses": [
+        {
+          "code": "PHY101",
+          "title": "Physics",
+          "candidateMaterials": [
+            { "type": "text", "content": "Focus on Mechanics, Electromagnetism, and Modern Physics for the admission test. Strong problem-solving skills are crucial." },
+            { "type": "pdf", "title": "Key Formulas & Summary Sheet", "url": "assets/pdfs/sample_notes.pdf" },
+            { "type": "youtube", "title": "Crash Course: Motion in a Straight Line", "youtubePlaylistId": "9vyBvG_iS_A" }
+          ],
+          "studentMaterials": [
+            { "type": "youtube", "title": "Full University Physics I Lecture Series", "youtubePlaylistId": "Kk91tGskkfk" },
+            { "type": "pdf", "title": "Lecture 1: Kinematics", "url": "assets/pdfs/sample_notes.pdf" },
+            { "type": "pdf", "title": "Problem Set 1", "url": "assets/pdfs/sample_notes.pdf" }
+          ]
+        },
+        {
+          "code": "CHEM101",
+          "title": "Chemistry",
+          "candidateMaterials": [
+            { "type": "text", "content": "Master the Periodic Table, Chemical Bonding, and Organic Chemistry basics. Reaction mechanisms are a high-yield topic." },
+            { "type": "pdf", "title": "Important Reactions Cheat Sheet", "url": "assets/pdfs/sample_notes.pdf" }
+          ],
+          "studentMaterials": [
+            { "type": "youtube", "title": "Full General Chemistry Lecture Series", "youtubePlaylistId": "0e_z_6XdbJ4" },
+            { "type": "pdf", "title": "Lab Manual: Titration", "url": "assets/pdfs/sample_notes.pdf" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mathematics",
+      "courses": [
+        {
+          "code": "MATH100",
+          "title": "General Math",
+          "candidateMaterials": [
+            { "type": "text", "content": "Covers essential topics in Algebra, Geometry, and Trigonometry required for standardized admission tests." }
+          ],
+          "studentMaterials": [
+            { "type": "pdf", "title": "Review of Foundational Concepts", "url": "assets/pdfs/sample_notes.pdf" }
+          ]
+        },
+        {
+          "code": "MATH102",
+          "title": "Higher Math",
+          "candidateMaterials": [
+            { "type": "text", "content": "Deep dive into Calculus (Differentiation, Integration) and Analytical Geometry, crucial for engineering and science admissions." },
+            { "type": "youtube", "title": "Essence of Calculus", "youtubePlaylistId": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" }
+          ],
+          "studentMaterials": [
+            { "type": "youtube", "title": "University Calculus I Full Playlist", "youtubePlaylistId": "7K1sB05pE0A" },
+            { "type": "pdf", "title": "Advanced Problem Set: Derivatives", "url": "assets/pdfs/sample_notes.pdf" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Humanities & Language",
+      "courses": [
+        {
+          "code": "ENG101",
+          "title": "English",
+          "candidateMaterials": [
+            { "type": "text", "content": "Improve your grammar, vocabulary, and reading comprehension. Practice with past admission test papers is key." },
+            { "type": "link", "title": "100 Must-Know Vocabulary Words", "url": "#" },
+            { "type": "youtube", "title": "English Grammar Basics", "youtubePlaylistId": "WxZf_AIZzk4" }
+          ],
+          "studentMaterials": [
+            { "type": "link", "title": "Read English Compilation", "url": "Students/English/English 101/index.html" },
+            { "type": "youtube", "title": "English Foundation Grammar and Writing Course", "youtubePlaylistId": "PLKyB9RYzaFRjE9LY-pQExVuHtyJO-VphC" }
+          ]
+        },
+        {
+          "code": "ENG102", 
+          "title": "Advanced English",
+          "candidateMaterials": [
+            { "type": "text", "content": "Focus on advanced composition, literature analysis and critical thinking skills." },
+            { "type": "youtube", "title": "Literature Analysis Techniques", "youtubePlaylistId": "ABC123xyz" },
+            { "type": "pdf", "title": "Advanced Grammar Guide", "url": "assets/pdfs/sample_notes.pdf" }
+          ],
+          "studentMaterials": [
+            { "type": "youtube", "title": "Advanced Composition Skills", "youtubePlaylistId": "XYZ789abc" },
+            { "type": "pdf", "title": "Literary Analysis Workshop", "url": "assets/pdfs/sample_notes.pdf" }
+          ]
+        },
+        {
+          "code": "BNG101",
+          "title": "Bangla",
+          "candidateMaterials": [
+            { "type": "text", "content": "Focus on Bengali literature and advanced grammar (ব্যাকরণ) as per the admission curriculum." }
+          ],
+          "studentMaterials": [
+            { "type": "pdf", "title": "History of Bengali Literature", "url": "assets/pdfs/sample_notes.pdf" }
+          ]
+        },
+        {
+          "code": "BGS101",
+          "title": "Bangladesh & Global Studies",
+          "candidateMaterials": [
+            { "type": "text", "content": "Study the history, geography, and current affairs of Bangladesh and the world. Essential for all admission faculties." },
+            { "type": "pdf", "title": "Timeline of Major Historical Events", "url": "assets/pdfs/sample_notes.pdf" }
+          ],
+          "studentMaterials": [
+            { "type": "pdf", "title": "In-depth analysis of International Relations", "url": "assets/pdfs/sample_notes.pdf" }
+          ]
+        }
+      ]
+    }
+  ]
+}

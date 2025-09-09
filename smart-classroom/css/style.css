@@ -1,0 +1,716 @@
+/*
+================================================
+SMART CLASSROOM - ELEGANT & PROFESSIONAL THEME
+================================================
+*/
+
+/* --- 1. Global Styles & Variables --- */
+:root {
+    --primary-color: #3a7bd5;
+    --primary-hover: #004e92;
+    --accent-color: #00d2ff;
+    --background-color: #f7f9fc;
+    --surface-color: #ffffff;
+    --text-color: #2c3e50;
+    --text-light-color: #7f8c8d;
+    --border-color: #e8ecf1;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --font-family: 'Poppins', sans-serif;
+    --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.06);
+    --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --gradient-primary: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--border-color); }
+::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a { color: var(--primary-color); text-decoration: none; transition: color 0.3s; }
+a:hover { color: var(--primary-hover); }
+
+img { max-width: 100%; display: block; }
+
+/* --- 2. Header & Navigation --- */
+header {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+    position: sticky; top: 0; z-index: 1000;
+}
+header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-color); }
+.logo img { height: 40px; }
+.logo h1 { font-size: 1.5rem; }
+
+.desktop-nav nav { display: flex; gap: 2rem; }
+.desktop-nav nav a { color: var(--text-light-color); font-weight: 500; position: relative; padding-bottom: 5px; }
+.desktop-nav nav a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 0;
+    height: 2px; background: var(--gradient-primary); transition: width 0.3s;
+}
+.desktop-nav nav a:hover::after, .desktop-nav nav a.active::after { width: 100%; }
+.desktop-nav nav a.active { color: var(--primary-color); }
+
+.desktop-nav { display: flex; align-items: center; gap: 2.5rem; }
+.controls { display: flex; align-items: center; gap: 1.5rem; }
+.cart-icon { position: relative; font-size: 1.4rem; color: var(--text-light-color); }
+#cart-count {
+    position: absolute; top: -8px; right: -12px;
+    background: var(--gradient-primary); color: white;
+    border-radius: 50%; width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600;
+}
+
+#menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-color); }
+
+/* Role Switch */
+.role-switch { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; inset: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+input:checked + .slider { background: var(--gradient-primary); }
+input:checked + .slider:before { transform: translateX(26px); }
+
+/* Role-based content visibility */
+body.role-candidate .student-only { display: none; }
+body.role-student .candidate-only { display: none; }
+
+/* --- 3. Buttons & Cards --- */
+.btn {
+    display: inline-block; padding: 12px 28px; border-radius: 50px; font-weight: 600;
+    border: 1px solid transparent; text-decoration: none; transition: all 0.3s;
+    text-align: center; cursor: pointer;
+}
+.btn-primary { background: var(--gradient-primary); color: white; box-shadow: 0 4px 15px rgba(58, 123, 213, 0.35); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 7px 20px rgba(58, 123, 213, 0.45); }
+
+.grid-2, .grid-3, .grid-4 { display: grid; gap: 2rem; margin-top: 2rem; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+.card {
+    background: var(--surface-color); border-radius: var(--border-radius);
+    padding: 2rem; text-align: center; box-shadow: var(--shadow-soft);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-8px); box-shadow: var(--shadow-medium); }
+.card i { font-size: 2.8rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+.card h4 { font-size: 1.3rem; margin-bottom: 10px; }
+.card p { color: var(--text-light-color); font-size: 0.95rem; }
+
+/* --- 4. Page Layout & Content --- */
+main { padding: 3rem 0; }
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px; margin-bottom: 2rem;
+}
+h2 { font-size: 2.5rem; font-weight: 700; }
+.hero { text-align: center; padding: 3rem 0; }
+.hero h2 { font-size: 3rem; margin-bottom: 1rem; }
+.hero .tagline { font-size: 1.25rem; color: var(--text-light-color); margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+.search-box { position: relative; flex-grow: 1; max-width: 400px; }
+.search-box i { position: absolute; top: 50%; left: 18px; transform: translateY(-50%); color: var(--text-light-color); }
+.search-box input {
+    width: 100%; padding: 14px 20px 14px 50px; font-size: 1rem;
+    border: 1px solid var(--border-color); border-radius: 50px;
+    transition: all 0.3s;
+}
+.search-box input:focus {
+    outline: none; border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(58, 123, 213, 0.2);
+}
+
+/* --- 5. Page Specific Styles --- */
+
+/* Subjects */
+.role-info-box { background-color: #eaf2ff; border-left: 5px solid var(--primary-color); padding: 1rem 1.5rem; margin-bottom: 2.5rem; border-radius: 0 var(--border-radius) var(--border-radius) 0; }
+.role-info-box p { margin: 0; color: #2c5282; display: flex; align-items: center; gap: 10px; }
+.subject-section { background: var(--surface-color); border-radius: var(--border-radius); padding: 2rem; box-shadow: var(--shadow-soft); margin-bottom: 2rem; }
+.course-card { border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1.5rem; }
+.course-card:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+.material-list { list-style: none; padding-top: 1rem; }
+.material-list li { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.material-list i { color: var(--primary-color); font-size: 1.2rem; width: 20px; text-align: center; margin-top: 4px; }
+.material-info-text { font-size: 0.95rem; color: var(--text-light-color); margin: 0; padding: 0; font-style: italic; flex-basis: 100%; }
+
+/* YouTube Lazy Load */
+.youtube-thumbnail { position: relative; cursor: pointer; width: 150px; flex-shrink: 0; }
+.youtube-thumbnail img { width: 100%; border-radius: 8px; border: 1px solid var(--border-color); }
+.play-icon { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; color: rgba(255, 255, 255, 0.9); pointer-events: none; text-shadow: 0 0 10px rgba(0,0,0,0.5); transition: transform 0.3s, color 0.3s; }
+.youtube-thumbnail:hover .play-icon { transform: scale(1.15); color: white; }
+
+/* Store & Jobs */
+.store-item-card, .job-card { background: var(--surface-color); border-radius: var(--border-radius); padding: 1.5rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; text-align: left; }
+.store-item-card img { height: 200px; object-fit: cover; border-radius: var(--border-radius); margin-bottom: 1rem; }
+.store-item-card .price { font-size: 1.5rem; font-weight: 700; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 10px 0; }
+.job-card .company { color: var(--text-light-color); margin: 5px 0 15px; }
+.store-item-card .btn, .job-card .btn { margin-top: auto; align-self: flex-start; }
+
+/* Simulators */
+.simulator-card { background: var(--surface-color); border-radius: var(--border-radius); padding: 1rem; box-shadow: var(--shadow-soft); }
+.sim-container { width: 100%; height: 300px; background-color: #000; border-radius: 8px; overflow: hidden; margin-top: 1rem; }
+.sim-container canvas { display: block; }
+
+/* --- 6. Interactive Components (Modals, Sliders) --- */
+
+/* Instruction Manual Button */
+.instruction-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+#instruction-button {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(58, 123, 213, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+#instruction-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#instruction-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(58, 123, 213, 0.5);
+}
+
+#instruction-button:hover::before {
+    opacity: 1;
+}
+
+/* Enhanced Modal Styles */
+.modal {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--surface-color), #f8faff);
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    max-width: 600px;
+    width: 95%;
+    position: relative;
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal.show .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.modal-content h2 {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.modal-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-content li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.75rem;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.modal-content li:hover {
+    background-color: rgba(58, 123, 213, 0.05);
+}
+
+.modal-content li i {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.close-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-light-color);
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 5px;
+    line-height: 1;
+    transition: all 0.3s;
+    border-radius: 50%;
+}
+
+.close-button:hover {
+    color: var(--danger-color);
+    background-color: rgba(231, 76, 60, 0.1);
+    transform: rotate(90deg);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .instruction-container {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    #instruction-button {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+    
+    .modal-content {
+        padding: 2rem;
+    }
+    
+    .modal-content h2 {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal {
+        align-items: flex-end;
+    }
+    
+    .modal-content {
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* Off-Canvas Nav Slider */
+.nav-overlay { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.6); z-index: 1999; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+.nav-overlay.show { opacity: 1; visibility: visible; }
+.nav-slider { position: fixed; top: 0; right: 0; height: 100%; width: 300px; max-width: 90%; background-color: var(--surface-color); z-index: 2000; box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2); transform: translateX(100%); transition: transform 0.4s ease-in-out; display: flex; flex-direction: column; }
+.nav-slider.open { transform: translateX(0); }
+.slider-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--border-color); }
+.slider-header h3 { margin: 0; font-size: 1.4rem; }
+#close-nav-button { background: none; border: none; font-size: 2.5rem; cursor: pointer; color: var(--text-light-color); padding: 0; line-height: 1; }
+.slider-content { padding: 20px; flex-grow: 1; overflow-y: auto; }
+.slider-content nav { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+.slider-content nav a { font-size: 1.1rem; padding: 10px 15px; border-radius: 8px; font-weight: 500; }
+.slider-content nav a:hover { background-color: #f0f4f8; }
+.slider-content .controls { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; border-top: 1px solid var(--border-color); padding-top: 20px; }
+body.nav-open { overflow: hidden; }
+
+/* --- 7. Footer --- */
+footer {
+    background-color: var(--text-color);
+    color: #bdc3c7;
+    padding: 3rem 0;
+    margin-top: 3rem;
+}
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.social-links { display: flex; gap: 1rem; }
+.social-links a { color: #bdc3c7; font-size: 1.4rem; transition: color 0.3s, transform 0.3s; }
+.social-links a:hover { color: var(--accent-color); transform: translateY(-3px); }
+
+/* --- 8. Responsive Design --- */
+@media (max-width: 992px) {
+    .desktop-nav { display: none; }
+    #menu-toggle { display: block; }
+    .page-header { justify-content: center; text-align: center; }
+    .page-header .search-box { width: 100%; }
+    h2 { font-size: 2rem; }
+    .hero h2 { font-size: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+    .grid-4 { grid-template-columns: 1fr; } /* Stack cards on mobile */
+    footer .container { flex-direction: column; text-align: center; gap: 1.5rem; }
+}
+
+@media (max-width: 576px) {
+    :root { --border-radius: 8px; }
+    .btn { padding: 10px 24px; }
+    main { padding: 2rem 0; }
+    .card { padding: 1.5rem; }
+    .page-header { margin-bottom: 1.5rem; }
+}
+
+/* --- Add this to the bottom of style.css --- */
+
+/* Simulator Card Specifics */
+.simulator-card {
+    /* Prioritize the simulator's interactivity over the 3D tilt effect */
+    --rotateX: 0deg !important;
+    --rotateY: 0deg !important;
+    transform: none !important;
+}
+
+.simulator-card:hover {
+    /* Keep a subtle hover effect without the conflicting 3D transform */
+    transform: translateY(-8px) !important;
+    box-shadow: var(--shadow-hard);
+}
+
+.sim-container {
+    cursor: crosshair; /* Indicate that the canvas is interactive */
+}
+
+
+/* --- Add this to the bottom of style.css --- */
+
+/* --- Page: Competitive Programming --- */
+.community-promo {
+    background: linear-gradient(135deg, #eaf2ff, #fbfdff);
+    border-left: 5px solid;
+    border-image: var(--gradient-primary) 1;
+    padding: 2.5rem;
+    margin: 3rem 0;
+    border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+.community-promo h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+.community-promo p {
+    max-width: 600px;
+    margin: 0 auto 1.5rem auto;
+    color: var(--text-light-color);
+}
+.promo-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.promo-links .btn i {
+    margin-right: 8px;
+}
+
+/* New Secondary Button Style */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+}
+
+/* CP Page Layout Enhancement */
+.cp-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+}
+.editor-container, .resources-container {
+    padding: 1.5rem; /* Using the .card class now, adjust padding */
+    text-align: left;
+}
+.editor-container h4, .resources-container h4 {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.CodeMirror {
+    height: 600px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: 16px;
+}
+.resources-container ul {
+    list-style: none;
+    padding: 0;
+}
+.resources-container ul li {
+    margin-bottom: 1rem;
+}
+.resources-container ul li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    padding: 10px;
+    border-radius: var(--border-radius-sm);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.resources-container ul li a:hover {
+    background-color: #f4f7f9;
+    color: var(--primary-hover);
+}
+.resources-container ul li i {
+    font-size: 0.8em;
+    opacity: 0.6;
+}
+
+/* Responsive adjustments for CP page */
+@media (max-width: 992px) {
+    .cp-layout {
+        grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    }
+}
+
+/* --- Add this to the bottom of style.css --- */
+
+/* --- Page: Community & Contact --- */
+.community-grid {
+    margin-top: 3rem; /* Add more space from the intro paragraph */
+}
+
+.community-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    border-radius: var(--border-radius-lg);
+    color: white;
+    text-align: center;
+    transition: all var(--transition-medium);
+    will-change: transform, box-shadow;
+}
+
+.community-card:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.community-card i {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.community-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.community-card p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    max-width: 300px;
+}
+
+/* Branded Gradients & Hover Shadows */
+.facebook-card {
+    background: linear-gradient(135deg, #1877F2, #3B5998);
+    box-shadow: 0 10px 30px rgba(59, 89, 152, 0.3);
+}
+.facebook-card:hover { box-shadow: 0 15px 40px rgba(59, 89, 152, 0.4); }
+
+.discord-card {
+    background: linear-gradient(135deg, #5865F2, #7289DA);
+    box-shadow: 0 10px 30px rgba(88, 101, 242, 0.3);
+}
+.discord-card:hover { box-shadow: 0 15px 40px rgba(88, 101, 242, 0.4); }
+
+.linkedin-card {
+    background: linear-gradient(135deg, #0A66C2, #0077B5);
+    box-shadow: 0 10px 30px rgba(10, 102, 194, 0.3);
+}
+.linkedin-card:hover { box-shadow: 0 15px 40px rgba(10, 102, 194, 0.4); }
+
+.youtube-card {
+    background: linear-gradient(135deg, #FF0000, #c4302b);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+}
+.youtube-card:hover { box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4); }
+
+/* --- Page: Jobs --- */
+.job-card {
+    text-align: left;
+    border-top: 5px solid;
+    border-image: var(--gradient-primary) 1;
+    display: flex; /* Ensure flex context for children */
+    flex-direction: column;
+}
+
+.job-card-header h4 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.job-card-details {
+    margin: 1.5rem 0;
+    flex-grow: 1; /* Allow this section to take up available space */
+}
+
+.job-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-light-color);
+    margin-bottom: 0.75rem;
+}
+
+.job-detail-item i {
+    color: var(--primary-color);
+    width: 16px; /* Ensures text alignment */
+    text-align: center;
+}
+
+.job-card .btn {
+    margin-top: auto; /* Pushes button to the bottom */
+    align-self: flex-start; /* Align button to the left */
+}
+
+.job-card .btn i {
+    margin-left: 8px;
+    transition: transform var(--transition-fast);
+}
+
+.job-card:hover .btn i {
+    transform: translateX(5px);
+}
+
+/* --- Add this to the bottom of style.css --- */
+
+/* --- Improved Job Search Bar Section --- */
+
+.search-section {
+    background-color: var(--surface-color);
+    background-image: var(--gradient-primary);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow-medium);
+    text-align: center;
+    color: white;
+}
+
+.search-section h3 {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.search-section p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Overriding the default .search-box styles specifically for this section */
+.search-section .search-box {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-section .search-box input {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--text-color);
+    padding-top: 16px;
+    padding-bottom: 16px;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-color: transparent;
+}
+
+.search-section .search-box input::placeholder {
+    color: var(--text-light-color);
+    opacity: 0.8;
+}
+
+.search-section .search-box input:focus {
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5), var(--shadow-medium);
+    border-color: var(--accent-color);
+}
+
+.search-section .search-box i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
